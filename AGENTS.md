@@ -13,3 +13,4 @@
 - 文章必须说人话（细则见 `prompts/curator.md`「说人话」一节，不在此重复）。
 - 网站：`npm run dev` 本地预览，`npm run build` 出 `dist/`；push 到 `main` 由 `.github/workflows/pages.yml` 部署到 https://diaojz.github.io/godfather/ 。改站点后用 Chromium 无头在桌面与手机视口各测一遍再推。
 - 配图：只用 Codex 原生 `image_gen__imagegen`（流程见 skill `img-gen`），图放 `site/static/img/`；画面不出文字、不画人脸、不画真实人物；出图必须放大验图。
+- 移动端适配回归：改站点后跑 `python3 scripts/mobile-matrix.py <站点根URL含base> <截图目录> <文章路径> [关于页路径]`（需先把 dist 软链到与 base 同名子目录并用 `python3 -m http.server` 提供）。覆盖 12 种手机/iPad 尺寸 × 微信/飞书 UA × 关 JS，查横向溢出、字号、点击区域、图片、控制台；Chromium 模拟不能代替真机，上线后需在真微信/飞书里再看一眼。

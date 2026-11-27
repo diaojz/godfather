@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 await import('./build.mjs');
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.xml': 'application/rss+xml', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.xml': 'application/rss+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const notFound = await readFile(resolve(dist, '404.html'));
 const server = createServer(async (req, res) => {
   try {

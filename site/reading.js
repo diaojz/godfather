@@ -8,5 +8,5 @@ function updateProgress() {
 
 window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
-document.fonts?.ready.then(updateProgress);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateProgress);
 updateProgress();
