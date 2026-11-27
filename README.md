@@ -59,7 +59,7 @@ scripts/build-kindle.sh letters/2026-11-27-experience-trap.md --send
 
 ## 状态
 
-网页版已建。
+网页版已上线（[diaojz.github.io/godfather](https://diaojz.github.io/godfather/)），定时任务尚未建。页面配图为 AI 生成的油画风插图，不含真实人物。
 
 ## 本地预览
 

@@ -10,13 +10,15 @@ export async function readLetter(path) {
   const data = parse(match[1], { schema: 'failsafe' });
   const fields = ['date', 'title', 'theme', 'kind'];
   if (!data || fields.some(key => typeof data[key] !== 'string' || !data[key].trim()) ||
+      data.cover != null && (typeof data.cover !== 'string' || !/^[\w-]+\.(png|jpe?g|webp)$/i.test(data.cover)) ||
+      data.description != null && typeof data.description !== 'string' ||
       data.series != null && typeof data.series !== 'string' ||
       !/^\d{4}-\d{2}-\d{2}$/.test(data.date) ||
       new Date(data.date).toJSON()?.slice(0, 10) !== data.date ||
       !['正刊', '加刊'].includes(data.kind) || !match[2].trim()) {
     throw new Error(path + ' 的信件字段或正文无效');
   }
-  return { ...Object.fromEntries(fields.map(key => [key, data[key].trim()])), series: data.series?.trim() ?? '', body: match[2] };
+  return { ...Object.fromEntries(fields.map(key => [key, data[key].trim()])), cover: data.cover, description: data.description?.trim(), series: data.series?.trim() ?? '', body: match[2] };
 }
 
 export async function loadLetters(root) {

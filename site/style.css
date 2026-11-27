@@ -1,39 +1,87 @@
 :root {
-  --ground: #f8f4ec;
-  --ink: #263830;
-  --accent: #204c40;
-  --line: #c9cbbc;
-  --serif: "Songti SC", "Noto Serif SC", serif;
-  --hand: "LXGW WenKai Screen R", "Kaiti SC", KaiTi, var(--serif);
+  --paper: #f6f1e6;
+  --ink: #243a30;
+  --green: #193d32;
+  --gold: #aa7735;
+  --line: #d8ceba;
+  --hand: "LXGW WenKai Screen R", "Kaiti SC", serif;
+  --serif: "Songti SC", "Noto Serif CJK SC", serif;
+  --margin: max(5vw, calc((100% - 1060px) / 2));
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; color: #263830; background: #f8f4ec; font: 16px/1.65 Georgia, serif; overflow-wrap: break-word; }
-.frame { max-width: 58rem; margin: auto; padding: 0 5%; }
-a { color: #204c40; text-underline-offset: .2em; }
-.masthead, footer, .neighbors { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.masthead { padding: 1rem 0; border-bottom: 2px solid var(--accent); }
-.masthead a { text-decoration: none; }
-.masthead nav a + a { margin-left: 1em; }
-.brand { font: bold 2rem var(--serif); }
-.brand img { width: 1.6rem; margin-right: .4em; }
-main { padding: 2rem 0; }
-h1, h2, h3 { font-family: var(--serif); line-height: 1.35; color: var(--accent); }
-h1 { font-size: 2.5rem; font-size: clamp(2rem, 6vw, 3.8rem); margin: .35em 0; }
-.intro { font: 1.35rem/1.6 var(--hand); }
-#theme { margin: 2rem 0; }
-button, .button { border: 1px solid #204c40; color: #204c40; background: transparent; padding: .35em .9em; margin-right: .5em; font: inherit; cursor: pointer; }
-button[aria-pressed="true"], .button { background: #204c40; color: #fffaf0; text-decoration: none; }
-.month ul { list-style: none; padding: 0; }
-.month li { padding: 1.2rem 0; border-top: 1px solid var(--line); }
-.month h3 { font-size: 1.65rem; margin: .4em 0; }
-.details, footer { font: .9rem/1.65 system-ui, sans-serif; color: #506258; }
-.tag { border-bottom: 2px solid var(--accent); }
-.letter-paper { max-width: 38em; margin: auto; font: 1.2rem/1.9 var(--hand); }
-.letter-paper h2 { margin-top: 2em; }
-.letter-paper table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .9em; }
-th, td { border: 1px solid #c9cbbc; padding: .35em .65em; text-align: left; }
-blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid var(--accent); }
-.neighbors { margin-top: 2rem; }
-footer { padding: 1.5rem 0 2rem; border-top: 1px solid var(--line); }
-.reading-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: #204c40; transform: scaleX(0); transform-origin: left; }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; color: var(--ink); font: 17px/1.7 var(--hand); overflow-wrap: anywhere;
+  background: repeating-linear-gradient(107deg, transparent 0 3px, #80602005 4px), var(--paper) }
+a { color: inherit; text-underline-offset: .22em }
+a:focus-visible, button:focus-visible { outline: 3px solid #ac742e; outline-offset: 4px }
+h1,h2,h3,.brand { font-family: var(--serif); line-height: 1.35 }
+.masthead,footer,.neighbors { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+.masthead { position: sticky; top: 0; z-index: 4; padding: 12px var(--margin); background: #f8f3e8ec; backdrop-filter: blur(14px); border-bottom: 1px solid var(--line) }
+.masthead a,.month a { text-decoration: none }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: bold }
+.masthead nav { display: flex; gap: clamp(12px,3vw,32px); font-size: 15px }
+.hero { position: relative; isolation: isolate; display: grid; align-items: end; height: clamp(310px,32vw,510px); background: var(--green); color: #fff9e9 }
+.painting { display: block; width: 100%; height: 100%; object-fit: cover }
+.hero .painting,.hero::after { position: absolute; inset: 0; z-index: -1 }
+.hero::after { content: ''; background: linear-gradient(90deg,#0b1713d9 0%,#0b1713b8 46%,transparent 85%),linear-gradient(0deg,#12170e75,transparent 70%) }
+.hero > div { padding: 0 var(--margin) clamp(28px,4vw,64px) }
+.hero h1 { font-size: clamp(64px,7vw,106px); letter-spacing: .12em; margin: 0 }
+.hero p { font-size: clamp(18px,2vw,25px); margin: .45em 0 0 }
+.archive,.about,.letter-paper,.neighbors { width: min(90%,1060px); margin-inline: auto }
+.archive { padding: 32px 0 72px }
+#theme { display: flex; flex-wrap: wrap; gap: 9px }
+button,.button { font: inherit; cursor: pointer; border-radius: 999px; padding: 5px 20px; border: 1px solid #b9b6a5; color: var(--green); background: #fcf8ed }
+button[aria-pressed=true],.button { background: var(--green); color: white; border-color: var(--green) }
+.month h2 { display: flex; gap: 16px; align-items: center; margin: 28px 0 17px; font-size: 21px }
+.month h2::after { content: ''; flex: 1; height: 1px; background: var(--line) }
+.month ul { list-style: none; margin: 0; padding: 0 }
+.month li { position: relative; display: flex; align-items: stretch; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fffbf1; box-shadow: 0 6px 22px #43361d0d; transition: transform .2s,box-shadow .2s }
+.month li:hover { transform: translateY(-3px); box-shadow: 0 10px 24px #43361d19 }
+.thumb { width: 33%; object-fit: cover; height: auto; border-radius: 13px 0 0 13px }
+.card-copy { align-self: center; padding: 20px clamp(20px,3vw,42px) }
+.card-copy p { margin: .5em 0 }
+.month h3 { font-size: clamp(23px,2.2vw,34px); margin: .45em 0 }
+.month a::after { content: ''; position: absolute; inset: 0 }
+.details { font-size: 14px; color: #606758 }
+.tag { background: #e7ebdb; color: var(--green); border-radius: 5px; padding: 2px 8px }
+.letter-paper { padding-top: 30px }
+.cover { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 16px }
+.letter-head h1,.prose,.neighbors { max-width: 680px; margin-inline: auto }
+.letter-head h1,.about h1 { font-size: clamp(32px,4vw,50px); margin-block: 36px }
+.prose,.about { font-size: 20px; line-height: 1.95 }
+.prose h2 { margin: 2.2em 0 .7em; padding-top: .65em; border-top: 1px solid var(--line); font-size: 1.45em }
+.prose hr { display: none }
+.opening::first-letter { float: left; color: var(--green); font: 3em/1 var(--serif); margin: .08em .12em 0 0 }
+.callout { padding: 14px 20px; background: #eee4cc; border-left: 3px solid var(--gold) }
+.takeaway { text-align: center; font: 1.35em/1.7 var(--serif); padding: 1em 5% }
+.takeaway strong { display: block; color: #805b31; font: 16px/2 var(--hand) }
+.references,.references + :is(ul,ol) { color: #62685c; font-size: .83em }
+.references { margin-bottom: 0 }
+.references + :is(ul,ol) { margin-top: .25em; padding-left: 1.5em }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .9em }
+th,td { border: 1px solid var(--line); padding: .4em .7em; text-align: left }
+blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid var(--gold) }
+.neighbors { padding: 2rem 0; flex-wrap: wrap }
+.about { display: grid; grid-template-columns: 42% 1fr; align-items: start; gap: 6%; padding: 56px 0 }
+.about h1 { margin-top: 0 }
+.portrait { position: relative; overflow: hidden; border-radius: 22px; aspect-ratio: 900/1125 }
+.portrait::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 70px #21190a48 }
+footer { padding: 28px var(--margin); color: #eee6d5; background: #19382e; font-size: 14px }
+.button { display: inline-block; background: #eed4a2; color: #213b30; text-decoration: none; font-weight: bold }
+.reading-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 5; background: var(--gold); transform: scaleX(0); transform-origin: left }
+@media(max-width:650px) {
+  .hero { height: 310px }
+  .hero::after { background: linear-gradient(0deg,#09170feb 0%,#09170faa 57%,transparent 100%) }
+  .hero p { max-width: 17em }
+  .archive { padding-top: 24px }
+  .month li,.about { display: block }
+  .thumb { display: block; width: 100%; border-radius: 13px 13px 0 0 }
+  .card-copy { padding: 15px 19px }
+  .about { padding: 24px 0 }
+  .portrait { margin-bottom: 28px }
+  .prose,.about { font-size: 18px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .month li { transition: none }
+  .month li:hover { transform: none }
+}

@@ -4,6 +4,7 @@ date: 2026-11-27
 theme: 失败
 series: ""
 kind: 正刊
+cover: cover-001.png
 ---
 
 # 聪明人是怎么死在自己的经验里的
