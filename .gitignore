@@ -13,3 +13,4 @@ __pycache__/
 *.epub
 *.azw3
 *.mobi
+build/
