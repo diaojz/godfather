@@ -52,4 +52,15 @@ scripts/build-kindle.sh letters/2026-11-27-experience-trap.md --send
 
 ## 状态
 
-文章阶段，网页版与定时任务尚未建。
+网页版已建。
+
+## 本地预览
+
+使用 Node.js 24，在仓库根目录运行：
+
+```sh
+npm ci
+npm run dev
+```
+
+打开终端显示的本地地址。运行 `npm run build` 生成 `dist/`，发布路径为 `/godfather/`。
