@@ -6,6 +6,13 @@
 
 和《爸爸的信》分工不同：爸爸每天一封，管日常校准；教父不定期出长谈，管**经得起时间检验的智慧**——跨领域、全球视角、落到中国国情。
 
+## 怎么读
+
+- 网页：https://diaojz.github.io/godfather/
+- 认识教父：https://diaojz.github.io/godfather/about/
+- RSS：https://diaojz.github.io/godfather/feed.xml
+- Kindle：`scripts/build-kindle.sh` 转 AZW3 后 USB 拷入
+
 ## 它是什么
 
 - 每期**一个主题、一个核心问题**，6000–10000 字（加刊 4000–6000 字），一小时左右读完。
