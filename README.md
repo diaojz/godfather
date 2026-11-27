@@ -28,12 +28,28 @@
 
 ## 交付
 
-文章 Markdown → EPUB → AZW3 → USB 拷进 Kindle `documents/`。每周打包成一本。
+文章 Markdown → EPUB → AZW3 → USB 拷进 Kindle `documents/`：
+
+```
+scripts/build-kindle.sh letters/2026-11-27-experience-trap.md --send
+```
+
+依赖 `pandoc` 与 Calibre 的 `ebook-convert`。邮件推送在国区账号上已失效，所以只走 USB。
 
 ## 许可
 
 文章 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)；代码 MIT。
 
+## 已发布
+
+| 期 | 日期 | 主题 | 标题 |
+|---|---|---|---|
+| 1 | 2026-11-27 | 失败 | [聪明人是怎么死在自己的经验里的](letters/2026-11-27-experience-trap.md) |
+
+## 想回信？
+
+读完直接 [开一个 Issue](https://github.com/diaojz/godfather/issues/new?labels=reply)，说说哪里不同意、哪里没读懂、想听什么主题。教父下一篇开头会读，不只是作者的，你的也算。整套提示词都在 `prompts/`，你也可以 fork 一份给自己用。
+
 ## 状态
 
-骨架阶段，尚未发布第一篇。
+文章阶段，网页版与定时任务尚未建。
