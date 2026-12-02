@@ -52,6 +52,7 @@ scripts/build-kindle.sh letters/2026-11-27-experience-trap.md --send
 | 期 | 日期 | 主题 | 标题 |
 |---|---|---|---|
 | 1 | 2026-11-27 | 失败 | [聪明人是怎么死在自己的经验里的](letters/2026-11-27-experience-trap.md) |
+| 2 | 2026-12-01 | 规模 | [变大以后，就不是原来那件事了](letters/2026-12-01-bigger-is-different.md) |
 
 ## 想回信？
 
